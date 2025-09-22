@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Users, BookOpen, DollarSign, TrendingUp, AlertTriangle, CheckCircle, XCircle, Eye } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line, PieChart, Pie, Cell } from 'recharts';
 
 const TableauBordAdmin: React.FC = () => {
-  const [statistiques, setStatistiques] = useState({
+  const [statistiques] = useState({
     utilisateursTotal: 1247,
     tuteursActifs: 89,
     elevesActifs: 1158,

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Filter, Star, MapPin, Clock, DollarSign, BookOpen, User, Video, MessageSquare, Heart, Users } from 'lucide-react';
+import { Search, Filter, Star, MapPin, Clock, DollarSign, User, Video, MessageSquare, Heart, Users } from 'lucide-react';
 import { utiliserAuthentification } from '../../contexts/ContexteAuthentification';
 
 interface Tuteur {
@@ -34,7 +34,7 @@ interface FiltresRecherche {
 }
 
 const RechercheTuteurs: React.FC = () => {
-  const { utilisateurConnecte } = utiliserAuthentification();
+  utiliserAuthentification();
   const [tuteurs, setTuteurs] = useState<Tuteur[]>([]);
   const [tuteursAffiches, setTuteursAffiches] = useState<Tuteur[]>([]);
   const [recherche, setRecherche] = useState('');
@@ -94,8 +94,8 @@ const RechercheTuteurs: React.FC = () => {
       },
       {
         id: '3',
-        nom: 'Cissé',
-        prenom: 'Mariem',
+        nom: 'Sadickh',
+        prenom: 'Yade',
         specialites: ['Français', 'Littérature'],
         niveauxAcceptes: ['Collège', 'Lycée'],
         evaluationMoyenne: 4.9,
@@ -111,8 +111,8 @@ const RechercheTuteurs: React.FC = () => {
       },
       {
         id: '4',
-        nom: 'Sarr',
-        prenom: 'Ibrahima',
+        nom: 'Ndao',
+        prenom: 'Ousmane',
         specialites: ['Anglais', 'Espagnol'],
         niveauxAcceptes: ['Collège', 'Lycée', 'Université'],
         evaluationMoyenne: 4.7,
@@ -154,7 +154,7 @@ const RechercheTuteurs: React.FC = () => {
 
   // Filtrage des tuteurs
   useEffect(() => {
-    let tuteursFiltres = tuteurs.filter(tuteur => {
+    const tuteursFiltres = tuteurs.filter(tuteur => {
       // Recherche textuelle
       const correspondRecherche = recherche === '' || 
         tuteur.nom.toLowerCase().includes(recherche.toLowerCase()) ||

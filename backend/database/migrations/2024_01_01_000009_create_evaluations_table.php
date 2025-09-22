@@ -10,14 +10,15 @@ return new class extends Migration
     {
         Schema::create('evaluations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('session_id')->constrained()->onDelete('cascade');
+            $table->unsignedBigInteger('session_id');
+            //$table->foreign('session_id')->references('id')->on('sessions')->onDelete('cascade');
             $table->foreignId('evaluateur_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('evalue_id')->constrained('users')->onDelete('cascade');
-            $table->integer('note_globale')->check('note_globale >= 1 AND note_globale <= 5');
-            $table->integer('note_pedagogie')->nullable()->check('note_pedagogie >= 1 AND note_pedagogie <= 5');
-            $table->integer('note_ponctualite')->nullable()->check('note_ponctualite >= 1 AND note_ponctualite <= 5');
-            $table->integer('note_clarte')->nullable()->check('note_clarte >= 1 AND note_clarte <= 5');
-            $table->integer('note_patience')->nullable()->check('note_patience >= 1 AND note_patience <= 5');
+            $table->integer('note_globale'); // Supprimez la contrainte CHECK
+            $table->integer('note_pedagogie')->nullable(); // Supprimez la contrainte CHECK
+            $table->integer('note_ponctualite')->nullable(); // Supprimez la contrainte CHECK
+            $table->integer('note_clarte')->nullable(); // Supprimez la contrainte CHECK
+            $table->integer('note_patience')->nullable(); // Supprimez la contrainte CHECK
             $table->text('commentaire');
             $table->boolean('recommande')->default(false);
             $table->json('points_forts')->nullable();
@@ -28,6 +29,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->index(['evalue_id', 'visible_public']);
+
         });
     }
 

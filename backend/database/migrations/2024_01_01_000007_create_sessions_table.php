@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('sessions', function (Blueprint $table) {
+        Schema::create('session_cours', function (Blueprint $table) {
             $table->id();
             $table->foreignId('tuteur_id')->constrained()->onDelete('cascade');
             $table->foreignId('eleve_id')->constrained()->onDelete('cascade');
@@ -33,6 +33,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('sessions');
+        Schema::dropIfExists('session');
     }
 };

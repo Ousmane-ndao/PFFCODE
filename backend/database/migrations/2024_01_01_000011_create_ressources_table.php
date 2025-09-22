@@ -11,7 +11,8 @@ return new class extends Migration
         Schema::create('ressources', function (Blueprint $table) {
             $table->id();
             $table->foreignId('cours_id')->nullable()->constrained()->onDelete('cascade');
-            $table->foreignId('session_id')->nullable()->constrained()->onDelete('cascade');
+            $table->unsignedBigInteger('session_id')->nullable(); // MODIFIEZ cette ligne
+            // $table->foreign('session_id')->references('id')->on('sessions')->onDelete('cascade'); // AJOUTEZ cette ligne commentée
             $table->foreignId('proprietaire_id')->constrained('users')->onDelete('cascade');
             $table->string('nom_fichier');
             $table->enum('type_fichier', ['document', 'video', 'image', 'audio']);
@@ -23,6 +24,7 @@ return new class extends Migration
 
             $table->index(['cours_id']);
             $table->index(['session_id']);
+
         });
     }
 

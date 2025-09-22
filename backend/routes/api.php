@@ -111,3 +111,10 @@ Route::prefix('webhooks')->group(function () {
     Route::post('wave', [PaiementController::class, 'webhookWave']);
     Route::post('stripe', [PaiementController::class, 'webhookStripe']);
 });
+
+// Orders API (added by assistant)
+use App\Http\Controllers\Api\OrderController;
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::apiResource('orders', OrderController::class);
+});
